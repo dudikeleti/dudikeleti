@@ -1,21 +1,34 @@
-Hi, I'm Dudi Keleti.
+# Dudi Keleti
 
-I work on .NET diagnostics, CLR profiling, runtime instrumentation, and developer tooling at Datadog.
+I build tools that show what .NET code does while it runs, and what it was doing when it crashed. Lately that includes making coding agents useful for debugging: giving them runtime evidence, and checking what they claim against it.
 
-My main areas of interest are CLR internals, profilers, performance analysis, dump investigation, and production debugging for .NET applications. I enjoy digging into CLR and Windows internals, with a strong focus on performance analysis and pushing systems to their limits.
+## At Datadog
 
-I also explore AI-assisted development workflows, with a focus on practical debugging and coding agents: runtime context, evidence gathering, feedback loops, structured investigation, and iterative validation.
+I own the .NET implementation of [Live Debugger](https://docs.datadoghq.com/tracing/live_debugger/) and [Dynamic Instrumentation](https://docs.datadoghq.com/tracing/dynamic_instrumentation/) in [dd-trace-dotnet](https://github.com/DataDog/dd-trace-dotnet), Datadog's open-source .NET tracer. These features add probes to a running production service with no code change and no redeploy. I work on everything from the C++ CLR profiler that rewrites a method's IL to the [expression language](https://docs.datadoghq.com/tracing/trace_collection/dynamic_instrumentation/expression-language/) that evaluates probe conditions and the snapshots the probes capture. I also work on [Exception Replay](https://docs.datadoghq.com/tracing/error_tracking/exception_replay/), [Code Origin](https://docs.datadoghq.com/tracing/code_origin/), the [Symbol Database](https://docs.datadoghq.com/tracing/trace_collection/dynamic_instrumentation/symdb/), and tools for diagnosing the tracer itself. One of those tools is [Instrumentation Verification](https://github.com/DataDog/dd-trace-dotnet/pull/2829). IL that the profiler rewrites exists only in memory, so the tool rebuilds the instrumented assembly on disk, where it can be verified and stepped through in a debugger.
+
+Before Datadog I spent five years at OzCode, which made a debugger for .NET.
 
 ## Projects
 
-**DumpMiner**
-A .NET dump analysis tool built with ClrMD, focused on making dump investigation faster and more practical.
+**[DumpMiner](https://github.com/dudikeleti/DumpMiner)** tells you why a .NET process crashed, hung or ran out of memory, from its dump. Every claim it makes links to the threads, stacks and objects behind it.
+- Deterministic rules with stable IDs detect problems such as deadlocks, sync over async, thread-pool starvation and memory leaks.
+- The rules are tested against a labelled corpus of dumps generated on Windows, Linux and macOS.
+- It comes as a desktop app, a CLI (`dotnet tool install -g dumpminer`) and an MCP server for AI agents.
+- It started as a WPF UI over ClrMD. Version 2.0 is a rewrite, built with coding agents.
 
-**Auto Debugger**
-A .NET debugging agent prototype that combines symbol lookup, source retrieval, runtime probes, HTTP repros, snapshots, diffs, and commits.
-
-These projects reflect the kinds of developer-tooling problems I like to work on: making production debugging faster, more contextual, and more reliable.
+**[Auto Debugger](https://github.com/dudikeleti/auto-debugger)** (prototype) is a .NET debugging agent built before MCP, Claude Code or Codex existed. A coordinating agent runs specialist agents that:
+- read symbols and source,
+- add logging probes to the running app,
+- reproduce the bug over HTTP and read back the snapshots,
+- propose a fix and commit it.
 
 ## Writing
 
-I used to write about programming and debugging at **My Coding Place**.
+[dudikeleti.dev](https://dudikeleti.dev) (formerly My Coding Place) covers the CLR, IL and the C# compiler from the inside. Some posts:
+
+- [The object header gets complicated](https://dudikeleti.dev/blog/object-header-get-complicated/)
+- [Value type methods: call, callvirt, constrained, and hidden boxing](https://dudikeleti.dev/blog/value-type-methods-call-callvirt-constrained-and-hidden-boxing/)
+- [How to inspect a MethodSpec signature without code](https://dudikeleti.dev/blog/how-to-inspect-a-methodspec-signature-without-code/)
+- [DumpMiner 2.0: rebuilt by AI agents, held to evidence](https://dudikeleti.dev/blog/dumpminer-2-0/)
+
+[LinkedIn](https://www.linkedin.com/in/dudikeleti) · [Stack Overflow](https://stackoverflow.com/users/986184/dudi-keleti)
