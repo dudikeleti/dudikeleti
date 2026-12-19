@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="890" height="332" viewBox="0 0 890 332" role="img" aria-labelledby="t d">
+<title id="t">A probe on line 4 of a running method, its IL rewrite, and the snapshot it captures</title>
+<desc id="d">Line 4 of Review(Candidate c) gets a probe while the service keeps running. The method's IL is rewritten with calls to the probe, and the snapshot captures the candidate: Dudi Keleti, .NET diagnostics, Datadog, previously OzCode.</desc>
+<style>
+    .card{fill:#f6f8fa;stroke:#d0d7de}
+    .rule{stroke:#d0d7de}
+    .arrow{fill:none;stroke:#8c959f;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+    text{font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;fill:#1f2328}
+    .step{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif;font-size:12.5px;font-weight:600;fill:#1f2328}
+    .stepBg{fill:#1f2328} .stepNum{font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;font-size:11px;font-weight:700;fill:#ffffff}
+    .head{font-size:12px;fill:#59636e} .tag{font-weight:700;fill:#1f2328}
+    .code{font-size:12px} .bold{font-weight:700}
+    .ln{font-size:12px;fill:#8c959f}
+    .label{font-size:10.5px;font-weight:700;letter-spacing:.08em;fill:#59636e}
+    .note{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif;font-size:11.5px;fill:#59636e}
+    .kw{fill:#cf222e} .type{fill:#953800} .fn{fill:#8250df} .str{fill:#0a3069} .lit{fill:#0550ae}
+    .muted{fill:#59636e} .faint{fill:#8c959f}
+    .probe{fill:#8250df} .band{fill:rgba(130,80,223,0.12)} .caret{fill:#59636e}
+    .addBg{fill:#dafbe1} .add{fill:#1a7f37;font-weight:700}
+    .pill{fill:#dafbe1} .pillText{font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;font-size:11px;font-weight:600;fill:#1a7f37}
+    
+    .fx{opacity:0;animation:flash 10s ease-out infinite}
+    .flashProbe{fill:#8250df} .flashAdd{fill:#1a7f37} .flashSnap{fill:#8250df}
+    .ring{fill:none;stroke:#8250df;stroke-width:2;transform-box:fill-box;transform-origin:center;animation-name:ring}
+    @keyframes flash{0%{opacity:0}3%{opacity:.22}9%{opacity:0}100%{opacity:0}}
+    @keyframes ring{0%{opacity:.8;transform:scale(1)}8%{opacity:0;transform:scale(2.8)}100%{opacity:0;transform:scale(2.8)}}
+    @media (prefers-reduced-motion:reduce){.fx{animation:none}}</style>
+<circle cx="9" cy="14" r="9" class="stepBg"/>
+<text x="9" y="18" class="stepNum" text-anchor="middle">1</text>
+<text x="25" y="18" class="step">Add a probe to a running method</text>
+<rect x="0.5" y="32.5" width="289" height="298" rx="8" class="card"/>
+<circle cx="322" cy="14" r="9" class="stepBg"/>
+<text x="322" y="18" class="stepNum" text-anchor="middle">2</text>
+<text x="338" y="18" class="step">Rewrite its IL, no restart</text>
+<rect x="313.5" y="32.5" width="283" height="298" rx="8" class="card"/>
+<circle cx="629" cy="14" r="9" class="stepBg"/>
+<text x="629" y="18" class="stepNum" text-anchor="middle">3</text>
+<text x="645" y="18" class="step">Capture a snapshot</text>
+<rect x="620.5" y="32.5" width="269" height="298" rx="8" class="card"/>
+<path d="M294 181 h15 m-5 -5 l5 5 l-5 5" class="arrow"/>
+<path d="M601 181 h15 m-5 -5 l5 5 l-5 5" class="arrow"/>
+<text x="14" y="56" class="head"><tspan class="tag">C#</tspan>  Hiring.cs</text>
+<line x1="1" x2="289" y1="68" y2="68" class="rule"/>
+<text x="14" y="84" class="ln">1</text>
+<text x="44" y="84" class="code" xml:space="preserve"><tspan class="kw">public</tspan> <tspan class="type">Offer</tspan>? <tspan class="fn">Review</tspan>(<tspan class="type">Candidate</tspan> c)</text>
+<text x="14" y="104" class="ln">2</text>
+<text x="44" y="104" class="code" xml:space="preserve">{</text>
+<text x="14" y="124" class="ln">3</text>
+<text x="44" y="124" class="code" xml:space="preserve">  <tspan class="kw">var</tspan> fit = <tspan class="fn">Assess</tspan>(c);</text>
+<rect x="1" y="130" width="288" height="20" class="band a" style="animation-delay:0.4s"/>
+<circle cx="33" cy="140" r="4.5" class="probe a" style="animation-delay:0.4s"/>
+<rect x="1" y="130" width="288" height="20" class="fx flashProbe" style="animation-delay:0.3s"/>
+<circle cx="33" cy="140" r="5" class="fx ring" style="animation-delay:0.3s"/>
+<text x="14" y="144" class="ln">4</text>
+<text x="44" y="144" class="code" xml:space="preserve">  <tspan class="kw">if</tspan> (!fit.IsStrong) <tspan class="kw">return</tspan> <tspan class="kw">null</tspan>;</text>
+<text x="14" y="164" class="ln">5</text>
+<text x="44" y="164" class="code" xml:space="preserve">  <tspan class="kw">return</tspan> <tspan class="fn">MakeOffer</tspan>(c);</text>
+<text x="14" y="184" class="ln">6</text>
+<text x="44" y="184" class="code" xml:space="preserve">}</text>
+<line x1="1" x2="289" y1="210" y2="210" class="rule"/>
+<text x="14" y="234" class="label">PROBES</text>
+<g class="a" style="animation-delay:0.6s">
+<circle cx="18" cy="256" r="4" class="probe"/>
+<text x="30" y="260" class="code">Hiring.cs:4</text>
+<rect x="224" y="246" width="52" height="19" rx="9.5" class="pill"/>
+<text x="250" y="259" class="pillText" text-anchor="middle">Active</text>
+<text x="30" y="280" class="note">Capture arguments and locals</text>
+</g>
+<text x="14" y="316" class="note">Running in production as deployed.</text>
+<text x="327" y="56" class="head"><tspan class="tag">IL</tspan>  Hiring::Review, rewritten</text>
+<line x1="314" x2="596" y1="68" y2="68" class="rule"/>
+<text x="337" y="84" class="code" xml:space="preserve"><tspan class="faint">IL_0002:</tspan> <tspan class="kw">call     </tspan><tspan class="type">Hiring</tspan>::<tspan class="fn">Assess</tspan></text>
+<text x="337" y="103" class="code" xml:space="preserve"><tspan class="faint">IL_0007:</tspan> <tspan class="kw">stloc.0  </tspan></text>
+<g class="a" style="animation-delay:1.00s">
+<rect x="314" y="108" width="282" height="19" class="addBg"/>
+<text x="323" y="122" class="code add">+</text>
+<rect x="314" y="108" width="282" height="19" class="fx flashAdd" style="animation-delay:1.00s"/>
+<text x="337" y="122" class="code" xml:space="preserve"><tspan class="faint">IL_0008:</tspan> <tspan class="kw">call     </tspan><tspan class="type">Probe</tspan>::<tspan class="fn">Begin</tspan></text>
+</g>
+<g class="a" style="animation-delay:1.15s">
+<rect x="314" y="127" width="282" height="19" class="addBg"/>
+<text x="323" y="141" class="code add">+</text>
+<rect x="314" y="127" width="282" height="19" class="fx flashAdd" style="animation-delay:1.12s"/>
+<text x="337" y="141" class="code" xml:space="preserve"><tspan class="faint">IL_000d:</tspan> <tspan class="kw">ldarg.1  </tspan></text>
+</g>
+<g class="a" style="animation-delay:1.30s">
+<rect x="314" y="146" width="282" height="19" class="addBg"/>
+<text x="323" y="160" class="code add">+</text>
+<rect x="314" y="146" width="282" height="19" class="fx flashAdd" style="animation-delay:1.24s"/>
+<text x="337" y="160" class="code" xml:space="preserve"><tspan class="faint">IL_000e:</tspan> <tspan class="kw">call     </tspan><tspan class="type">Probe</tspan>::<tspan class="fn">LogArg</tspan></text>
+</g>
+<g class="a" style="animation-delay:1.45s">
+<rect x="314" y="165" width="282" height="19" class="addBg"/>
+<text x="323" y="179" class="code add">+</text>
+<rect x="314" y="165" width="282" height="19" class="fx flashAdd" style="animation-delay:1.36s"/>
+<text x="337" y="179" class="code" xml:space="preserve"><tspan class="faint">IL_0013:</tspan> <tspan class="kw">ldloc.0  </tspan></text>
+</g>
+<g class="a" style="animation-delay:1.60s">
+<rect x="314" y="184" width="282" height="19" class="addBg"/>
+<text x="323" y="198" class="code add">+</text>
+<rect x="314" y="184" width="282" height="19" class="fx flashAdd" style="animation-delay:1.48s"/>
+<text x="337" y="198" class="code" xml:space="preserve"><tspan class="faint">IL_0014:</tspan> <tspan class="kw">call     </tspan><tspan class="type">Probe</tspan>::<tspan class="fn">LogLocal</tspan></text>
+</g>
+<g class="a" style="animation-delay:1.75s">
+<rect x="314" y="203" width="282" height="19" class="addBg"/>
+<text x="323" y="217" class="code add">+</text>
+<rect x="314" y="203" width="282" height="19" class="fx flashAdd" style="animation-delay:1.60s"/>
+<text x="337" y="217" class="code" xml:space="preserve"><tspan class="faint">IL_0019:</tspan> <tspan class="kw">call     </tspan><tspan class="type">Probe</tspan>::<tspan class="fn">End</tspan></text>
+</g>
+<text x="337" y="236" class="code" xml:space="preserve"><tspan class="faint">IL_001e:</tspan> <tspan class="kw">ldloc.0  </tspan></text>
+<text x="337" y="255" class="code" xml:space="preserve"><tspan class="faint">IL_001f:</tspan> <tspan class="kw">callvirt </tspan><tspan class="type">Fit</tspan>::<tspan class="fn">get_IsStrong</tspan></text>
+<text x="337" y="274" class="code" xml:space="preserve"><tspan class="faint">IL_0024:</tspan> <tspan class="kw">brtrue.s </tspan><tspan class="muted">IL_0028</tspan></text>
+<text x="327" y="316" class="note">The rest of the method stays as it was.</text>
+<text x="634" y="56" class="head"><tspan class="tag">Snapshot</tspan>  Hiring.cs:4</text>
+<line x1="621" x2="889" y1="68" y2="68" class="rule"/>
+<rect x="621" y="69" width="268" height="23" class="fx flashSnap" style="animation-delay:2.00s"/>
+<g class="a" style="animation-delay:2.30s">
+<path d="M634 76 l7 0 l-3.5 5 z" class="caret"/>
+<text x="646" y="84" class="code bold">c</text>
+<text x="738" y="84" class="code"><tspan class="muted">{Candidate}</tspan></text>
+</g>
+<rect x="621" y="92" width="268" height="23" class="fx flashSnap" style="animation-delay:2.10s"/>
+<g class="a" style="animation-delay:2.42s">
+<text x="652" y="107" class="code ">Name</text>
+<text x="738" y="107" class="code"><tspan class="str">"Dudi Keleti"</tspan></text>
+</g>
+<rect x="621" y="115" width="268" height="23" class="fx flashSnap" style="animation-delay:2.20s"/>
+<g class="a" style="animation-delay:2.54s">
+<text x="652" y="130" class="code ">Focus</text>
+<text x="738" y="130" class="code"><tspan class="str">".NET diagnostics"</tspan></text>
+</g>
+<rect x="621" y="138" width="268" height="23" class="fx flashSnap" style="animation-delay:2.30s"/>
+<g class="a" style="animation-delay:2.66s">
+<text x="652" y="153" class="code ">Employer</text>
+<text x="738" y="153" class="code"><tspan class="str">"Datadog"</tspan></text>
+</g>
+<rect x="621" y="161" width="268" height="23" class="fx flashSnap" style="animation-delay:2.40s"/>
+<g class="a" style="animation-delay:2.78s">
+<text x="652" y="176" class="code ">Previously</text>
+<text x="738" y="176" class="code"><tspan class="str">"OzCode"</tspan></text>
+</g>
+<rect x="621" y="184" width="268" height="23" class="fx flashSnap" style="animation-delay:2.50s"/>
+<g class="a" style="animation-delay:2.90s">
+<text x="652" y="199" class="code ">Location</text>
+<text x="738" y="199" class="code"><tspan class="str">"Netherlands"</tspan></text>
+</g>
+<rect x="621" y="207" width="268" height="23" class="fx flashSnap" style="animation-delay:2.60s"/>
+<g class="a" style="animation-delay:3.02s">
+<path d="M634 214 l7 0 l-3.5 5 z" class="caret"/>
+<text x="646" y="222" class="code bold">fit</text>
+<text x="738" y="222" class="code"><tspan class="muted">{Fit}</tspan></text>
+</g>
+<rect x="621" y="230" width="268" height="23" class="fx flashSnap" style="animation-delay:2.70s"/>
+<g class="a" style="animation-delay:3.14s">
+<text x="652" y="245" class="code ">IsStrong</text>
+<text x="738" y="245" class="code"><tspan class="lit">true</tspan></text>
+</g>
+<text x="634" y="316" class="note">Captured without stopping the process.</text>
+</svg>
