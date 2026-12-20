@@ -43,7 +43,7 @@ Before Datadog I spent five years at OzCode, which made a debugger for .NET.
 ## Recently
 
 <!-- recently:start -->
-- Released [DumpMiner 2.0.0](https://github.com/dudikeleti/DumpMiner/releases/tag/v2.0.0) · Dec 18
+- Released [DumpMiner 2.1.0](https://github.com/dudikeleti/DumpMiner/releases/tag/v2.1.0) · Dec 20
 - Wrote [DumpMiner 2.0: rebuilt by AI agents, held to evidence](https://dudikeleti.dev/blog/dumpminer-2-0/) · Dec 18
 - Merged [Capture values by their runtime type and don't run customer exception overrides](https://github.com/DataDog/dd-trace-dotnet/pull/9894) in dd-trace-dotnet · Dec 16
 - Merged [Remove the unused adaptive cache](https://github.com/DataDog/dd-trace-dotnet/pull/9543) in dd-trace-dotnet · Dec 16
