@@ -4,7 +4,9 @@ I build tools that show what .NET code does while it runs, and what it was doing
 
 ## At Datadog
 
-I own the .NET implementation of [Live Debugger](https://docs.datadoghq.com/tracing/live_debugger/) and [Dynamic Instrumentation](https://docs.datadoghq.com/tracing/dynamic_instrumentation/) in [dd-trace-dotnet](https://github.com/DataDog/dd-trace-dotnet), Datadog's open-source .NET tracer. These features add probes to a running production service with no code change and no redeploy. I work on everything from the C++ CLR profiler that rewrites a method's IL to the [expression language](https://docs.datadoghq.com/tracing/trace_collection/dynamic_instrumentation/expression-language/) that evaluates probe conditions and the snapshots the probes capture. I also work on [Exception Replay](https://docs.datadoghq.com/tracing/error_tracking/exception_replay/), [Code Origin](https://docs.datadoghq.com/tracing/code_origin/), the [Symbol Database](https://docs.datadoghq.com/tracing/trace_collection/dynamic_instrumentation/symdb/), and tools for diagnosing the tracer itself. One of those tools is [Instrumentation Verification](https://github.com/DataDog/dd-trace-dotnet/pull/2829). IL that the profiler rewrites exists only in memory, so the tool rebuilds the instrumented assembly on disk, where it can be verified and stepped through in a debugger.
+I own the .NET implementation of Datadog's debugger products: [Live Debugger](https://docs.datadoghq.com/tracing/live_debugger/), [Dynamic Instrumentation](https://docs.datadoghq.com/tracing/dynamic_instrumentation/), [Exception Replay](https://docs.datadoghq.com/tracing/error_tracking/exception_replay/), [Code Origin](https://docs.datadoghq.com/tracing/code_origin/) and the [Symbol Database](https://docs.datadoghq.com/tracing/trace_collection/dynamic_instrumentation/symdb/). They ship in [dd-trace-dotnet](https://github.com/DataDog/dd-trace-dotnet), Datadog's open-source .NET tracer. Live Debugger and Dynamic Instrumentation add probes to a running production service with no code change and no redeploy. The work spans the C++ CLR profiler that rewrites a method's IL, the [expression language](https://docs.datadoghq.com/tracing/trace_collection/dynamic_instrumentation/expression-language/) that evaluates probe conditions, and the snapshots the probes capture.
+
+I also set the safety rules for debugger code that runs inside a customer's process, fix failures in the native profiler that the whole tracer depends on, and build tools for diagnosing the tracer itself. [Instrumentation Verification](https://github.com/DataDog/dd-trace-dotnet/pull/2829) is one: IL that the profiler rewrites exists only in memory, so it rebuilds the instrumented assembly on disk, where it can be verified and stepped through in a debugger.
 
 <p><picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/probe-dark.svg">
@@ -23,7 +25,7 @@ Before Datadog I spent five years at OzCode, which made a debugger for .NET.
 
 <p><a href="https://github.com/dudikeleti/DumpMiner"><img alt="DumpMiner on a deadlock dump: the verdict that threads 4 and 5 wait for each other's locks, the line of C# each thread waits in, and the graph of which thread waits for which lock, drawn as a red loop." src="assets/dumpminer-evidence.png" width="100%"></a></p>
 
-**[Auto Debugger](https://github.com/dudikeleti/auto-debugger)** (prototype) is a .NET debugging agent built before MCP, Claude Code or Codex existed. A coordinating agent runs specialist agents that:
+**[Auto Debugger](https://github.com/dudikeleti/auto-debugger)** (prototype) is a .NET debugging agent built in 2023, before MCP and before coding agents such as Claude Code and the Codex CLI. A coordinating agent runs specialist agents that:
 - read symbols and source,
 - add logging probes to the running app,
 - reproduce the bug over HTTP and read back the snapshots,
@@ -33,7 +35,7 @@ Before Datadog I spent five years at OzCode, which made a debugger for .NET.
 
 [dudikeleti.dev](https://dudikeleti.dev) (formerly My Coding Place) covers the CLR, IL and the C# compiler from the inside. Some posts:
 
-- [The object header gets complicated](https://dudikeleti.dev/blog/object-header-get-complicated/)
+- [The CLR object header: Thin locks, sync blocks, and hash codes](https://dudikeleti.dev/blog/object-header-get-complicated/)
 - [Value type methods: call, callvirt, constrained, and hidden boxing](https://dudikeleti.dev/blog/value-type-methods-call-callvirt-constrained-and-hidden-boxing/)
 - [How to inspect a MethodSpec signature without code](https://dudikeleti.dev/blog/how-to-inspect-a-methodspec-signature-without-code/)
 - [DumpMiner 2.0: rebuilt by AI agents, held to evidence](https://dudikeleti.dev/blog/dumpminer-2-0/)
@@ -48,4 +50,4 @@ Before Datadog I spent five years at OzCode, which made a debugger for .NET.
 - Merged [Surface C# local functions in symbol database under their source name](https://github.com/DataDog/dd-trace-dotnet/pull/9518) in dd-trace-dotnet · Dec 16
 <!-- recently:end -->
 
-[LinkedIn](https://www.linkedin.com/in/dudikeleti) · [Stack Overflow](https://stackoverflow.com/users/986184/dudi-keleti)
+[Résumé](https://dudikeleti.dev/resume/) · [LinkedIn](https://www.linkedin.com/in/dudikeleti) · [Stack Overflow](https://stackoverflow.com/users/986184/dudi-keleti)
